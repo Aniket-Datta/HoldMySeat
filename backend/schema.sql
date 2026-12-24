@@ -20,3 +20,15 @@ CREATE TABLE seats (
   hold_expires_at TIMESTAMPTZ,
   UNIQUE (event_id, label)
 );
+
+-- UNIQUE on seat_id is the safety net against double booking.
+-- UNIQUE (user_id, idempotency_key) stops a repeated payment from
+-- creating a second booking.
+CREATE TABLE bookings (
+  id SERIAL PRIMARY KEY,
+  user_id INT NOT NULL REFERENCES users(id),
+  seat_id INT NOT NULL UNIQUE REFERENCES seats(id),
+  idempotency_key TEXT NOT NULL,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  UNIQUE (user_id, idempotency_key)
+);
