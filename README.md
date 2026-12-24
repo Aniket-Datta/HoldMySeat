@@ -2,7 +2,7 @@
 
 A seat booking app built so one seat is never sold to two people, even when many people try for it at the same moment.
 
-> **Status:** in development. There is nothing to run yet.
+> **Status:** in development. The database is ready. The API and the website are not built yet.
 
 ## How it will work
 
@@ -27,6 +27,25 @@ Payments are simulated, so no real money is involved.
 - **Frontend:** React with Vite
 - **Tests:** pytest, httpx
 - **Running it:** Docker Compose
+
+## Start the database
+
+You need [Docker](https://docs.docker.com/get-started/get-docker/).
+
+1. Copy `.env.example` to `.env` and set your own password.
+2. Start PostgreSQL:
+
+   ```bash
+   docker compose up -d
+   ```
+
+3. Check that the four tables exist:
+
+   ```bash
+   docker compose exec db psql -U app -d booking -c "\dt"
+   ```
+
+PostgreSQL loads `backend/schema.sql` only when the database is first created. After changing that file, run `docker compose down -v` and start again. This deletes all data in the database.
 
 ## License
 
